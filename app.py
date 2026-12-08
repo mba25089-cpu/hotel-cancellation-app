@@ -50,16 +50,17 @@ with tab1:
         st.bar_chart(d.groupby('deposit_type')['is_canceled'].mean() * 100)
         st.subheader('Cancellation rate by lead time (%)')
         bands = pd.cut(d['lead_time'], [-1, 7, 30, 90, 180, 365, 1000],
-                       labels=['0-7', '8-30', '31-90', '91-180', '181-365', '365+'])
+                       labels=['1) 0-7 days', '2) 8-30', '3) 31-90', '4) 91-180', '5) 181-365', '6) 365+'])
         st.bar_chart(d.groupby(bands, observed=True)['is_canceled'].mean() * 100)
     with col2:
         st.subheader('Cancellation rate by market segment (%)')
         st.bar_chart(d.groupby('market_segment')['is_canceled'].mean() * 100)
         st.subheader('Bookings and cancellations by arrival month')
-        order = list(info['month_map'].keys())
-        m = d.groupby('arrival_date_month')['is_canceled'].agg(['count', 'sum']).reindex(order)
+        m = d.groupby('arrival_date_month')['is_canceled'].agg(['count', 'sum'])
         m.columns = ['Bookings', 'Cancelled']
-        st.bar_chart(m)
+        # number the months so the chart keeps calendar order
+        m.index = [f"{info['month_map'][x]:02d} {x[:3]}" for x in m.index]
+        st.bar_chart(m.sort_index(), stack=False)
         st.subheader('Cancellation rate by customer type (%)')
         st.bar_chart(d.groupby('customer_type')['is_canceled'].mean() * 100)
 
