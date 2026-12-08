@@ -157,10 +157,13 @@ with tab4:
     st.header('Recommendations for reservation managers')
     # Write your own recommendations below, based on your results
     RECOMMENDATIONS = [
-        'Recommendation 1 – write your own',
-        'Recommendation 2 – write your own',
-        'Recommendation 3 – write your own',
-        'Recommendation 4 – write your own',
+        "Use the model's probability for controlled overbooking. Score every incoming booking; only add an overbooking allowance for rooms whose booking scores 0.7+ cancellation probability. Plan occupancy as the sum of (1 − cancellation probability) across bookings rather than treating every booking as certain.",
+        'Tighten terms on long lead-time bookings. Lead time is the strongest driver of cancellation. Bookings made 6+ months ahead cancel ~39% of the time vs. ~8.4% for bookings made within a week. Require a deposit for bookings made 90+ days out and reconfirm them 30 days before arrival.',
+        'Shift demand from online travel agents to direct booking. Online TA bookings cancel at 35.2% vs. 14.7% for direct bookings. Offer perks for booking direct (best rate, free breakfast, upgrade) and negotiate stricter cancellation windows with online agencies.',
+        'Engage guests before arrival. Guests who request parking almost never cancel, and the cancellation rate drops from ~33% (no special requests) to ~6% (5 special requests). Send pre-arrival messages inviting parking/room preferences — an engaged guest is far less likely to cancel.',
+        'Review "Non Refund" group/agency blocks. These cancel 94.6% of the time — mostly group bookings made through agents far in advance. Treat them as tentative inventory, request a names list from the agent, and release unconfirmed rooms early.',
+        'Watch the home market and the City Hotel specifically. Portugal-origin guests cancel at 34.9% vs. 23.7% for other countries, and City Hotel bookings cancel at 29.8% vs. 23.3% for the Resort Hotel. Apply the deposit/reconfirmation rules above first to these segments.',
+        "Train on real data — don't substitute synthetic data for it. Models trained only on SDV synthetic data were barely better than guessing (recall below 2%), because GaussianCopula lost the real relationship between booking features and cancellation. Use synthetic data for pipeline testing and safe data sharing, not for training the cancellation model itself.",
     ]
-    for r in RECOMMENDATIONS:
-        st.markdown(f'- {r}')
+    for i, r in enumerate(RECOMMENDATIONS, 1):
+        st.markdown(f'{i}. {r}')
